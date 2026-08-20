@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: #F7F3E8;
+  color: #1E2B22;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #B8C5AF transparent;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #B8C5AF; border-radius: 999px; }
+
+:focus-visible {
+  outline: 2px solid #3F7D45;
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* AgroConnect signature motif: leaf-vein / connected rows, used sparingly */
+.motif-veins {
+  position: relative;
+  overflow: hidden;
+}
+.motif-veins::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(255,249,233,0.10) 0, transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(255,249,233,0.08) 0, transparent 45%);
+}
+
+.motif-rows {
+  background-image: repeating-linear-gradient(
+    100deg,
+    rgba(23,63,42,0.05) 0px,
+    rgba(23,63,42,0.05) 1px,
+    transparent 1px,
+    transparent 26px
+  );
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.animate-pulse-soft { animation: pulse-soft 1.6s ease-in-out infinite; }
+
+@keyframes scan-line {
+  0% { top: 4%; }
+  100% { top: 94%; }
+}
+.animate-scan-line { animation: scan-line 1.8s ease-in-out infinite alternate; }
+
+@keyframes leaf-in {
+  0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-leaf-in { animation: leaf-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-soft, .animate-scan-line, .animate-leaf-in { animation: none; }
+}
